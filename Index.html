@@ -1,1 +1,96 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DK Hambúrgueria | PDV</title>
+<style>
+:root{--bg:#100b1b;--panel:#1b1328;--panel2:#241a35;--gold:#e6b84b;--gold2:#ffd979;--text:#f8f5ff;--muted:#b9adc9;--line:#392b4c;--green:#49c58b;--red:#ff7777}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:11px;padding:10px 14px;font-weight:700}
+.app{display:grid;grid-template-columns:240px 1fr;min-height:100vh}.sidebar{background:#160f22;border-right:1px solid var(--line);padding:22px 15px;display:flex;flex-direction:column;gap:9px}
+.brand{padding:5px 10px 22px}.brand strong{display:block;color:var(--gold);font-size:25px;letter-spacing:2px}.brand span{font-size:11px;color:var(--muted);letter-spacing:3px}
+.nav{background:transparent;color:var(--muted);text-align:left;width:100%;padding:13px}.nav.active,.nav:hover{background:var(--panel2);color:var(--gold2)}
+.side-note{margin-top:auto;color:var(--muted);font-size:12px;padding:10px}
+main{padding:25px;min-width:0}.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:23px}.top h1{margin:0;font-size:25px}.top p{margin:3px 0;color:var(--muted)}.pill{border:1px solid var(--line);padding:8px 12px;border-radius:30px;color:var(--gold2);font-size:12px}
+.view{display:none}.view.active{display:block}.layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,.8fr);gap:18px}.panel,.stat{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:18px}.panel h2{font-size:17px;margin:0 0 14px}.filters{display:flex;gap:9px;margin-bottom:14px;flex-wrap:wrap}.field{background:#120d1c;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:11px;min-width:0}.filters input{flex:1;min-width:160px}.products{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:10px}.product{background:var(--panel2);border:1px solid var(--line);border-radius:13px;padding:13px;text-align:left;color:var(--text);min-height:104px}.product:hover{border-color:var(--gold)}.product b{display:block;margin-bottom:7px}.price{color:var(--gold2);font-weight:800}.muted{color:var(--muted)}.cart-line{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}.cart-line small{display:block;color:var(--muted)}.qty{display:flex;align-items:center;gap:7px}.qty button{padding:4px 9px;background:#382849;color:white}.total{display:flex;justify-content:space-between;font-size:21px;font-weight:900;margin:17px 0;color:var(--gold2)}.primary{background:var(--gold);color:#211506}.secondary{background:#392849;color:var(--text)}.danger{background:#54252e;color:#ffd9dd}.success{background:#174b3b;color:#d5ffeb}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{flex:1}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:17px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:24px;color:var(--gold2);margin-top:5px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:550px}th,td{text-align:left;padding:12px 9px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:12px;text-transform:uppercase}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.form-grid label{display:grid;gap:5px;color:var(--muted);font-size:13px}.form-grid input,.form-grid select{width:100%}.full{grid-column:1/-1}.empty{color:var(--muted);text-align:center;padding:24px}.tag{font-size:11px;padding:4px 8px;border-radius:20px;background:#392849;color:var(--gold2)}
+@media(max-width:900px){.app{grid-template-columns:1fr}.sidebar{position:sticky;top:0;z-index:5;flex-direction:row;overflow:auto;padding:8px;border-right:0;border-bottom:1px solid var(--line)}.brand{display:none}.nav{white-space:nowrap;width:auto;padding:10px}.side-note{display:none}main{padding:16px}.layout{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:440px){.top{align-items:flex-start;flex-direction:column}.form-grid{grid-template-columns:1fr}.full{grid-column:auto}.products{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+ <div class="brand"><strong>👑 DK</strong><span>HAMBÚRGUERIA</span></div>
+ <button class="nav active" data-view="pdv">🛒 PDV / Vendas</button>
+ <button class="nav" data-view="orders">📋 Pedidos</button>
+ <button class="nav" data-view="products">🍔 Produtos</button>
+ <button class="nav" data-view="stock">📦 Estoque</button>
+ <button class="nav" data-view="reports">📊 Relatórios</button>
+ <button class="nav" data-view="cash">💰 Caixa</button>
+ <div class="side-note">DK Hambúrgueria<br>Quarta a segunda · 18h às 01h</div>
+</aside>
+<main>
+<header class="top"><div><h1 id="pageTitle">PDV / Vendas</h1><p>Controle simples da operação da DK.</p></div><span class="pill" id="today"></span></header>
 
+<section class="view active" id="pdv">
+ <div class="layout">
+  <div class="panel"><h2>Cardápio</h2><div class="filters"><input class="field" id="searchProduct" placeholder="Buscar produto..."><select class="field" id="category"><option value="">Todas as categorias</option><option>Lanches</option><option>Acompanhamentos</option><option>Bebidas</option></select></div><div class="products" id="productGrid"></div></div>
+  <div class="panel"><h2>🛒 Pedido atual</h2><div id="cart"></div><div class="total"><span>Total</span><span id="cartTotal">R$ 0,00</span></div>
+   <div class="form-grid"><label>Tipo de pagamento<select class="field" id="payment"><option>Pix</option><option>Dinheiro</option><option>Cartão</option></select></label><label>Valor recebido<input class="field" id="received" type="number" min="0" step=".01" placeholder="0,00"></label><label class="full">Observação<input class="field" id="note" placeholder="Ex.: sem cebola, retirar no balcão..."></label></div>
+   <p class="muted" id="changeLine">Troco: R$ 0,00</p><div class="actions"><button class="secondary" onclick="clearCart()">Limpar</button><button class="primary" onclick="finishSale()">Finalizar venda</button></div>
+  </div>
+ </div>
+</section>
+
+<section class="view" id="orders"><div class="panel"><h2>Pedidos registrados</h2><div class="table-wrap"><table><thead><tr><th>Pedido</th><th>Data/hora</th><th>Itens</th><th>Pagamento</th><th>Total</th><th>Ação</th></tr></thead><tbody id="ordersBody"></tbody></table></div></div></section>
+
+<section class="view" id="products"><div class="layout"><div class="panel"><h2>Cadastrar produto</h2><form id="productForm" class="form-grid"><label>Nome<input class="field" id="pName" required></label><label>Preço (R$)<input class="field" id="pPrice" type="number" min="0" step=".01" required></label><label>Categoria<select class="field" id="pCategory"><option>Lanches</option><option>Acompanhamentos</option><option>Bebidas</option></select></label><label>Estoque inicial<input class="field" id="pStock" type="number" min="0" step="1" value="0"></label><div class="full"><button class="primary" type="submit">Salvar produto</button></div></form></div><div class="panel"><h2>Produtos cadastrados</h2><div id="productAdmin"></div></div></div></section>
+
+<section class="view" id="stock"><div class="panel"><h2>Controle de estoque</h2><p class="muted">Atualize a quantidade disponível de cada produto.</p><div class="table-wrap"><table><thead><tr><th>Produto</th><th>Categoria</th><th>Estoque</th><th>Ajustar</th></tr></thead><tbody id="stockBody"></tbody></table></div></div></section>
+
+<section class="view" id="reports"><div class="stats"><div class="stat"><small>Vendas hoje</small><strong id="rToday">R$ 0,00</strong></div><div class="stat"><small>Vendas no mês</small><strong id="rMonth">R$ 0,00</strong></div><div class="stat"><small>Pedidos hoje</small><strong id="rCount">0</strong></div><div class="stat"><small>Ticket médio hoje</small><strong id="rAverage">R$ 0,00</strong></div></div><div class="panel"><h2>Resumo por pagamento (hoje)</h2><div id="paymentSummary"></div></div></section>
+
+<section class="view" id="cash"><div class="layout"><div class="panel"><h2>Abertura / fechamento de caixa</h2><label class="muted">Fundo de caixa (R$)<input class="field" id="opening" type="number" min="0" step=".01" value="0" style="display:block;width:100%;margin:7px 0 12px"></label><div class="actions"><button class="primary" onclick="openCash()">Abrir caixa</button><button class="secondary" onclick="closeCash()">Fechar caixa</button></div><p id="cashStatus" class="muted">Caixa ainda não aberto.</p></div><div class="panel"><h2>Conferência</h2><div id="cashSummary"></div></div></div></section>
+</main>
+</div>
+<script>
+const money=n=>Number(n||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const todayKey=()=>new Date().toLocaleDateString('en-CA');
+const initial=[
+ ['DK Jr',15,'Lanches'],['DK Tradicional',17,'Lanches'],['DK Duplo',25,'Lanches'],['DK 3.0',37.5,'Lanches'],['DK Bacon',22,'Lanches'],['DK X-Salada',20,'Lanches'],['DK Onion',30,'Lanches'],['DK Choripan',10,'Lanches'],['Batata',10,'Acompanhamentos'],['Maionese verde',3,'Acompanhamentos'],['Maionese Bacon',4,'Acompanhamentos'],['Coca-Cola 200 ml',4.99,'Bebidas'],['Fanta 200 ml',4.99,'Bebidas'],['Refriko 200 ml',3.5,'Bebidas']
+].map((p,i)=>({id:i+1,name:p[0],price:p[1],category:p[2],stock:50}));
+let products=JSON.parse(localStorage.dkProducts||'null')||initial;
+let orders=JSON.parse(localStorage.dkOrders||'[]'),cart=[],cash=JSON.parse(localStorage.dkCash||'null');
+const save=()=>{localStorage.dkProducts=JSON.stringify(products);localStorage.dkOrders=JSON.stringify(orders);localStorage.dkCash=JSON.stringify(cash)};
+document.getElementById('today').textContent=new Date().toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'short',year:'numeric'});
+document.querySelectorAll('.nav').forEach(b=>b.onclick=()=>showView(b.dataset.view));
+function showView(id){document.querySelectorAll('.nav').forEach(x=>x.classList.toggle('active',x.dataset.view===id));document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===id));document.getElementById('pageTitle').textContent={pdv:'PDV / Vendas',orders:'Pedidos',products:'Produtos',stock:'Estoque',reports:'Relatórios',cash:'Caixa'}[id];renderAll()}
+function renderProducts(){let q=document.getElementById('searchProduct').value.toLowerCase(),cat=document.getElementById('category').value;document.getElementById('productGrid').innerHTML=products.filter(p=>p.name.toLowerCase().includes(q)&&(!cat||p.category===cat)).map(p=>`<button class="product" onclick="addCart(${p.id})"><b>${esc(p.name)}</b><span class="price">${money(p.price)}</span><small class="muted" style="display:block;margin-top:5px">${p.stock} em estoque</small></button>`).join('')||'<div class="empty">Nenhum produto encontrado.</div>'}
+function addCart(id){let p=products.find(x=>x.id===id);if(!p||p.stock<=0){alert('Produto sem estoque. Atualize o estoque antes de vender.');return}let item=cart.find(x=>x.id===id);if(item){if(item.qty>=p.stock){alert('Quantidade maior que o estoque disponível.');return}item.qty++}else cart.push({id,qty:1});renderCart()}
+function renderCart(){let el=document.getElementById('cart');el.innerHTML=cart.map(i=>{let p=products.find(x=>x.id===i.id);return `<div class="cart-line"><div><b>${esc(p.name)}</b><small>${money(p.price)} cada</small></div><div class="qty"><button onclick="changeQty(${i.id},-1)">−</button>${i.qty}<button onclick="changeQty(${i.id},1)">+</button></div><b>${money(p.price*i.qty)}</b></div>`}).join('')||'<div class="empty">Adicione produtos ao pedido.</div>';document.getElementById('cartTotal').textContent=money(total());updateChange()}
+function total(){return cart.reduce((s,i)=>s+products.find(p=>p.id===i.id).price*i.qty,0)}
+function changeQty(id,d){let i=cart.find(x=>x.id===id),p=products.find(x=>x.id===id);i.qty+=d;if(i.qty<=0)cart=cart.filter(x=>x.id!==id);else if(i.qty>p.stock){i.qty=p.stock;alert('Limite do estoque atingido.')}renderCart()}
+function clearCart(){cart=[];document.getElementById('note').value='';document.getElementById('received').value='';renderCart()}
+function updateChange(){let t=total(),r=Number(document.getElementById('received').value||0);document.getElementById('changeLine').textContent='Troco: '+money(Math.max(0,r-t))}
+document.getElementById('received').addEventListener('input',updateChange);
+function finishSale(){if(!cart.length){alert('Adicione pelo menos um produto.');return}let pay=document.getElementById('payment').value,r=Number(document.getElementById('received').value||0),t=total();if(pay==='Dinheiro'&&r<t){alert('O valor recebido é menor que o total.');return}let items=cart.map(i=>{let p=products.find(x=>x.id===i.id);return {name:p.name,price:p.price,qty:i.qty}});cart.forEach(i=>products.find(p=>p.id===i.id).stock-=i.qty);orders.unshift({id:Date.now(),date:new Date().toISOString(),items,payment:pay,total:t,note:document.getElementById('note').value,received:r,change:pay==='Dinheiro'?r-t:0});save();clearCart();renderAll();alert('Venda registrada com sucesso!')}
+function renderOrders(){document.getElementById('ordersBody').innerHTML=orders.map(o=>`<tr><td>#${String(o.id).slice(-5)}</td><td>${new Date(o.date).toLocaleString('pt-BR')}</td><td>${o.items.map(i=>`${i.qty}x ${esc(i.name)}`).join(', ')}</td><td>${o.payment}</td><td>${money(o.total)}</td><td><button class="danger" onclick="deleteOrder(${o.id})">Excluir</button></td></tr>`).join('')||'<tr><td colspan="6" class="empty">Nenhum pedido registrado.</td></tr>'}
+function deleteOrder(id){if(!confirm('Excluir este pedido? O estoque não será reposto automaticamente.'))return;orders=orders.filter(o=>o.id!==id);save();renderAll()}
+document.getElementById('productForm').onsubmit=e=>{e.preventDefault();products.push({id:Date.now(),name:document.getElementById('pName').value.trim(),price:Number(document.getElementById('pPrice').value),category:document.getElementById('pCategory').value,stock:Number(document.getElementById('pStock').value)});save();e.target.reset();renderAll();alert('Produto cadastrado!')};
+function renderProductAdmin(){document.getElementById('productAdmin').innerHTML=products.map(p=>`<div class="cart-line"><div><b>${esc(p.name)}</b><small>${p.category} · ${money(p.price)}</small></div><button class="danger" onclick="removeProduct(${p.id})">Excluir</button></div>`).join('')}
+function removeProduct(id){if(cart.some(i=>i.id===id)){alert('Remova o produto do pedido atual primeiro.');return}if(confirm('Excluir produto?')){products=products.filter(p=>p.id!==id);save();renderAll()}}
+function renderStock(){document.getElementById('stockBody').innerHTML=products.map(p=>`<tr><td>${esc(p.name)}</td><td>${p.category}</td><td>${p.stock}</td><td><button class="secondary" onclick="adjustStock(${p.id},-1)">−</button> <button class="secondary" onclick="adjustStock(${p.id},1)">+</button> <button class="secondary" onclick="setStock(${p.id})">Definir</button></td></tr>`).join('')}
+function adjustStock(id,d){let p=products.find(x=>x.id===id);p.stock=Math.max(0,p.stock+d);save();renderAll()}
+function setStock(id){let p=products.find(x=>x.id===id),v=prompt('Nova quantidade para '+p.name,p.stock);if(v!==null&&v.trim()!==''&&Number.isFinite(Number(v))&&Number(v)>=0){p.stock=Math.floor(Number(v));save();renderAll()}}
+function isToday(o){return new Date(o.date).toLocaleDateString('en-CA')===todayKey()}
+function isMonth(o){let d=new Date(o.date),n=new Date();return d.getMonth()===n.getMonth()&&d.getFullYear()===n.getFullYear()}
+function renderReports(){let day=orders.filter(isToday),month=orders.filter(isMonth),sum=a=>a.reduce((s,o)=>s+o.total,0);document.getElementById('rToday').textContent=money(sum(day));document.getElementById('rMonth').textContent=money(sum(month));document.getElementById('rCount').textContent=day.length;document.getElementById('rAverage').textContent=money(day.length?sum(day)/day.length:0);document.getElementById('paymentSummary').innerHTML=['Pix','Dinheiro','Cartão'].map(p=>`<div class="cart-line"><span>${p}</span><b>${money(sum(day.filter(o=>o.payment===p)))}</b></div>`).join('')}
+function openCash(){if(cash?.open){alert('O caixa já está aberto.');return}cash={open:true,opening:Number(document.getElementById('opening').value||0),started:new Date().toISOString()};save();renderCash()}
+function closeCash(){if(!cash?.open){alert('Não há caixa aberto.');return}let sales=orders.filter(o=>new Date(o.date)>=new Date(cash.started)),cashSales=sales.filter(o=>o.payment==='Dinheiro').reduce((s,o)=>s+o.total,0);let expected=cash.opening+cashSales;cash={...cash,open:false,closed:new Date().toISOString(),expected};save();renderCash();alert('Caixa fechado. Valor esperado em dinheiro: '+money(expected))}
+function renderCash(){let s=orders.filter(o=>cash?.started&&new Date(o.date)>=new Date(cash.started)),by=p=>s.filter(o=>o.payment===p).reduce((a,o)=>a+o.total,0);document.getElementById('cashStatus').textContent=cash?.open?'Caixa ABERTO desde '+new Date(cash.started).toLocaleString('pt-BR'):cash?.closed?'Último fechamento: '+new Date(cash.closed).toLocaleString('pt-BR'):'Caixa ainda não aberto.';document.getElementById('cashSummary').innerHTML=`<div class="cart-line"><span>Fundo inicial</span><b>${money(cash?.opening)}</b></div><div class="cart-line"><span>Vendas em dinheiro</span><b>${money(by('Dinheiro'))}</b></div><div class="cart-line"><span>Vendas Pix</span><b>${money(by('Pix'))}</b></div><div class="cart-line"><span>Vendas cartão</span><b>${money(by('Cartão'))}</b></div><div class="total"><span>Dinheiro esperado</span><span>${money(cash?.open?(cash.opening+by('Dinheiro')):(cash?.expected||0))}</span></div>`}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderAll(){renderProducts();renderCart();renderOrders();renderProductAdmin();renderStock();renderReports();renderCash()}
+document.getElementById('searchProduct').addEventListener('input',renderProducts);document.getElementById('category').addEventListener('change',renderProducts);
+renderAll();
+</script>
+</body></html>
